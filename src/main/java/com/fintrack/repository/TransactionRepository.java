@@ -129,5 +129,28 @@ public interface TransactionRepository
             @Param("expenseType") TransactionType expenseType
     );
 
+    List<Transaction> findAllByUser_EmailAndTypeAndTransactionDateBetweenOrderByTransactionDateDesc(
+            String email,
+            TransactionType type,
+            LocalDate fromDate,
+            LocalDate toDate
+    );
+
+    List<Transaction> findAllByUser_EmailAndTransactionDateBetweenOrderByTransactionDateDesc(
+            String email,
+            LocalDate fromDate,
+            LocalDate toDate
+    );
+
+    List<Transaction> findTop20ByUser_EmailOrderByTransactionDateDescIdDesc(String email);
+
+    long countByUser_EmailAndType(String email, TransactionType type);
+
+    long countByUser_EmailAndTypeAndTransactionDateBetween(
+            String email,
+            TransactionType type,
+            LocalDate fromDate,
+            LocalDate toDate
+    );
 
 }
